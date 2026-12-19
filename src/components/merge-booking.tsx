@@ -41,7 +41,7 @@ export function MergeBooking({ teks: t }: { teks: Isi['merge'] }) {
               setDisentuh(true);
               setGabung(!gabung);
             }}
-            className="min-h-11 min-w-[196px] cursor-pointer rounded-[10px] bg-biru px-5 text-base font-medium text-white transition-colors hover:bg-tua"
+            className="min-h-11 min-w-[196px] cursor-pointer rounded-[10px] bg-biru px-5 text-base font-medium text-white transition-colors hover:bg-tekan"
           >
             {gabung ? t.pisah : t.gabung}
           </button>
@@ -61,7 +61,7 @@ export function MergeBooking({ teks: t }: { teks: Isi['merge'] }) {
                 layout
                 transition={gerak}
                 style={{ borderRadius: 12 }}
-                className={`flex min-h-20 flex-wrap items-center gap-x-5 gap-y-2.5 px-4 py-3 transition-colors duration-500 ${k.isi.length ? 'bg-terang' : 'bg-white'}`}
+                className={`flex min-h-20 flex-wrap items-center gap-x-5 gap-y-2.5 px-4 py-3 transition-colors duration-500 ${k.isi.length ? 'bg-terang' : 'bg-kartu'}`}
               >
                 <m.div layout="position" transition={gerak} className="flex-[1_1_110px]">
                   <div className="font-semibold">{k.nama}</div>
@@ -75,7 +75,7 @@ export function MergeBooking({ teks: t }: { teks: Isi['merge'] }) {
                         layoutId={p.nama}
                         transition={gerak}
                         style={{ borderRadius: 8 }}
-                        className="relative z-10 bg-white px-[11px] py-[7px] text-[15px] leading-[1.35]"
+                        className="relative z-10 bg-dasar px-[11px] py-[7px] text-[15px] leading-[1.35]"
                       >
                         <strong className="font-semibold">{p.nama}</strong>
                         <br />

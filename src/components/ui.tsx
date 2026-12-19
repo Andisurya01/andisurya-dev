@@ -34,10 +34,11 @@ export function Kepala({ judul, isi }: { judul: string; isi: string }) {
   );
 }
 
-export function Bagian({ id, label, className = '', children }: { id: string; label: string; className?: string; children: ReactNode }) {
+/** `penanda` adalah nama singkat bagian ini di penanda tepi kanan. */
+export function Bagian({ id, label, penanda, className = '', children }: { id: string; label: string; penanda?: string; className?: string; children: ReactNode }) {
   return (
     <section aria-label={label} className="wadah jarak">
-      <div id={id} className={className}>
+      <div id={id} data-bagian={penanda} className={className}>
         {children}
       </div>
     </section>
@@ -52,7 +53,7 @@ export function Tautan({ href, children, terang = false }: { href: string; child
     <a
       href={href}
       {...(luar ? { target: '_blank', rel: 'noopener' } : {})}
-      className={`inline-flex min-h-11 items-center gap-3.5 ${terang ? 'text-white hover:text-terang focus-visible:outline-white' : ''}`}
+      className={`inline-flex min-h-11 items-center gap-3.5 ${terang ? 'text-white hover:text-white/75 focus-visible:outline-white' : ''}`}
     >
       <svg className="ikon-plus flex-none" aria-hidden="true" width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" strokeWidth="1.5">
         <circle cx="15" cy="15" r="14" />
@@ -78,16 +79,35 @@ export const Daftar = ({ isi }: { isi: readonly string[] }) => (
 export const Label = ({ isi, putih = false }: { isi: readonly string[]; putih?: boolean }) => (
   <ul className="flex flex-wrap gap-2">
     {isi.map((t) => (
-      <li key={t} className={`rounded-md px-2.5 py-[5px] text-[15px] leading-[1.35] text-tua ${putih ? 'bg-white' : 'bg-muda'}`}>
+      <li key={t} className={`rounded-md px-2.5 py-[5px] text-[15px] leading-[1.35] text-tua ${putih ? 'bg-kartu' : 'bg-muda'}`}>
         {t}
       </li>
     ))}
   </ul>
 );
 
-/** Gambar, atau tempat kosong berlabel bila gambarnya belum tersedia. */
-export function Gambar({ src, alt, kosong, className }: { src: string | null; alt: string; kosong: string; className: string }) {
+export function Gambar({ src, alt, className }: { src: string; alt: string; className: string }) {
   // eslint-disable-next-line @next/next/no-img-element
-  if (src) return <img src={src} alt={alt} loading="lazy" decoding="async" className={`block w-full object-cover ${className}`} />;
-  return <div className={`flex w-full items-center justify-center bg-kabut text-base text-abu ${className}`}>{kosong}</div>;
+  return <img src={src} alt={alt} loading="lazy" decoding="async" className={`block w-full object-cover ${className}`} />;
 }
+
+/** Judul di kiri, isi di kanan. */
+export const Belah = ({ id, judul, rapat = false, children }: { id: string; judul: string; rapat?: boolean; children: ReactNode }) => (
+  <section className={`wadah ${rapat ? 'pt-[clamp(56px,6vw,88px)]' : 'jarak'}`}>
+    <div id={id} data-bagian={judul.replaceAll('*', '')} className="grid gap-x-[clamp(32px,6vw,96px)] gap-y-5 lg:grid-cols-[1fr_1.6fr]">
+      <Judul teks={judul} />
+      <div className="flex flex-col items-start gap-[18px]">{children}</div>
+    </div>
+  </section>
+);
+
+export const KisiFitur = ({ daftar }: { daftar: readonly (readonly string[])[] }) => (
+  <div className="grid gap-x-8 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+    {daftar.map(([a, b]) => (
+      <div key={a} className="flex flex-col gap-1.5 border-t border-garis pt-5">
+        <h3 className="text-[22px] leading-[1.3] font-semibold">{a}</h3>
+        <Teks>{b}</Teks>
+      </div>
+    ))}
+  </div>
+);

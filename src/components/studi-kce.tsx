@@ -1,18 +1,8 @@
-import type { ReactNode } from 'react';
 import { Kerangka } from '@/components/kerangka';
 import { MergeBooking } from '@/components/merge-booking';
 import { Ponsel } from '@/components/ponsel';
-import { Gambar, Judul, Kepala, Tautan, Teks } from '@/components/ui';
+import { Bagian, Belah, Gambar, Judul, Kepala, KisiFitur, Tautan, Teks } from '@/components/ui';
 import { gambar, isi, type Isi } from '@/content';
-
-const Belah = ({ judul, rapat = false, children }: { judul: string; rapat?: boolean; children: ReactNode }) => (
-  <section className={`wadah ${rapat ? 'pt-[clamp(56px,6vw,88px)]' : 'jarak'}`}>
-    <div className="grid gap-x-[clamp(32px,6vw,96px)] gap-y-5 lg:grid-cols-[1fr_1.6fr]">
-      <Judul teks={judul} />
-      <div className="flex flex-col items-start gap-[18px]">{children}</div>
-    </div>
-  </section>
-);
 
 export function StudiKce({ t }: { t: Isi }) {
   const { studiKce: s, label } = t;
@@ -30,40 +20,28 @@ export function StudiKce({ t }: { t: Isi }) {
           ))}
         </dl>
         <div className="flex flex-wrap items-center justify-center gap-10 rounded bg-biru p-[clamp(24px,5vw,72px)]">
-          <Gambar
-            src={gambar.webKce}
-            alt={label.alt.kce}
-            kosong={label.kosongKce}
-            className="aspect-[16/10] min-w-0 flex-[2.2_1_320px] rounded-[10px] max-sm:basis-full"
-          />
+          {gambar.webKce && <Gambar src={gambar.webKce} alt={label.alt.kce} className="aspect-[16/10] min-w-0 flex-[2.2_1_320px] rounded-[10px] max-sm:basis-full" />}
           <Ponsel alt={label.alt.ponsel} className="w-[270px] flex-[0_1_270px]" />
         </div>
       </section>
 
-      <Belah judul={label.masalah}>
+      <Belah id="masalah" judul={label.masalah}>
         <Teks>{s.masalah}</Teks>
       </Belah>
-      <Belah judul={label.solusi} rapat>
+      <Belah id="solusi" judul={label.solusi} rapat>
         <Teks>{s.solusi}</Teks>
       </Belah>
 
-      <section aria-label={s.fitur.judul.replaceAll('*', '')} className="wadah jarak flex flex-col gap-[clamp(28px,3.5vw,48px)]">
+      <Bagian id="fitur" label={label.penanda.fitur} penanda={label.penanda.fitur} className="flex flex-col gap-[clamp(28px,3.5vw,48px)]">
         <Kepala judul={s.fitur.judul} isi={s.fitur.isi} />
         <MergeBooking teks={t.merge} />
-        <div className="grid gap-x-8 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
-          {s.fitur.daftar.map(([a, b]) => (
-            <div key={a} className="flex flex-col gap-1.5 border-t border-garis pt-5">
-              <h3 className="text-[22px] leading-[1.3] font-semibold">{a}</h3>
-              <Teks>{b}</Teks>
-            </div>
-          ))}
-        </div>
-      </section>
+        <KisiFitur daftar={s.fitur.daftar} />
+      </Bagian>
 
-      <Belah judul={label.tantangan}>
+      <Belah id="tantangan" judul={label.tantangan}>
         <Teks>{s.tantangan}</Teks>
       </Belah>
-      <Belah judul={label.status} rapat>
+      <Belah id="status" judul={label.status} rapat>
         <Teks>{s.status}</Teks>
         <Tautan href={`${t.alamat.beranda}#proyek`}>{label.semuaProyek}</Tautan>
       </Belah>

@@ -1,8 +1,8 @@
 import type { MetadataRoute } from 'next';
+import { alamatSitus, tayang } from '@/content/alamat';
 
 export const dynamic = 'force-static';
 
 export default function robots(): MetadataRoute.Robots {
-  const alamat = process.env.NEXT_PUBLIC_ALAMAT;
-  return alamat ? { rules: { userAgent: '*', allow: '/' }, sitemap: `${alamat}/sitemap.xml` } : { rules: { userAgent: '*', disallow: '/' } };
+  return tayang ? { rules: { userAgent: '*', allow: '/' }, sitemap: `${alamatSitus}/sitemap.xml` } : { rules: { userAgent: '*', disallow: '/' } };
 }

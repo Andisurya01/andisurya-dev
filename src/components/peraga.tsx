@@ -42,7 +42,7 @@ export function PeragaPos({ alt }: { alt: string }) {
 
 function Kotak({ judul, isi, className = '' }: { judul: string; isi: string; className?: string }) {
   return (
-    <div className={`rounded-[10px] border border-tepi bg-white py-3.5 ${className}`}>
+    <div className={`rounded-[10px] border border-tepi bg-kartu py-3.5 ${className}`}>
       <div className="font-semibold">{judul}</div>
       <div className="text-[15px] leading-[1.4] text-abu">{isi}</div>
     </div>
@@ -59,7 +59,7 @@ export function PeragaCetak({ teks: t }: { teks: Isi['diagram'] }) {
       <div aria-hidden="true" className="tali-1 relative mx-auto h-11 w-0.5 bg-tali">
         <span className="titik" />
       </div>
-      <Kotak judul={t.aplikasi[0]} isi={t.aplikasi[1]} className="menyala px-4 outline-2 -outline-offset-2 outline-biru" />
+      <Kotak judul={t.aplikasi[0]} isi={t.aplikasi[1]} className="menyala px-4 outline-2 -outline-offset-2 outline-nada" />
       <div aria-hidden="true" className="cabang relative h-14">
         <span className="absolute top-0 left-1/2 h-full w-0.5 -translate-x-1/2 bg-tali" />
         <span className="absolute top-1/2 h-0.5 -translate-y-1/2 bg-tali" style={{ left: cabang[0], right: cabang[0] }} />
@@ -103,7 +103,7 @@ export function PeragaAlur({ daftar, terima }: { daftar: Isi['alur']['daftar']; 
       <ol className="rounded bg-kabut">
         {daftar.map((l, i) => (
           <li key={l.judul} style={{ '--tunda': `${i * 2 - 8}s` } as CSSProperties}>
-            <div className="langkah flex flex-col gap-2 rounded-[10px] border border-tepi bg-white">
+            <div className="langkah flex flex-col gap-2 rounded-[10px] border border-tepi bg-kartu">
               <svg
                 aria-hidden="true"
                 width="44"
@@ -113,7 +113,7 @@ export function PeragaAlur({ daftar, terima }: { daftar: Isi['alur']['daftar']; 
                 strokeWidth="1.6"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                className="stroke-biru"
+                className="stroke-nada"
               >
                 {IKON[l.ikon]}
               </svg>
@@ -140,7 +140,7 @@ export function PeragaAlur({ daftar, terima }: { daftar: Isi['alur']['daftar']; 
 const BarisKeahlian = ({ isi, balik = false }: { isi: string[]; balik?: boolean }) => (
   <div className={`baris ${balik ? 'balik' : ''}`}>
     {[0, 1].map((n) => (
-      <div key={n} className={`flex whitespace-nowrap ${balik ? 'tulisan text-biru' : ''}`}>
+      <div key={n} className={`flex whitespace-nowrap ${balik ? 'tulisan text-nada' : ''}`}>
         {isi.map((t) => (
           <span key={t} className="pr-[0.55em]">
             {t}

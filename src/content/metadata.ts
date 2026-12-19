@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
-import { isi } from './index';
+import { isi, type Isi } from './index';
 
 /** Judul, deskripsi, dan tautan antarbahasa untuk mesin pencari. */
-export function buatMetadata(kode: 'id' | 'en', halaman: 'beranda' | 'studi'): Metadata {
+export function buatMetadata(kode: 'id' | 'en', halaman: keyof Isi['alamat']): Metadata {
   const t = isi[kode];
-  const title = halaman === 'beranda' ? t.situs.judul : `${t.studiKce.judulHalaman} | ${t.situs.nama}`;
-  const description = halaman === 'beranda' ? t.situs.deskripsi : t.studiKce.deskripsi;
+  const h = halaman === 'beranda' ? null : halaman === 'studi' ? t.studiKce : t.produk[halaman];
+  const title = h ? `${h.judulHalaman} | ${t.situs.nama}` : t.situs.judul;
+  const description = h ? h.deskripsi : t.situs.deskripsi;
   return {
     title,
     description,
