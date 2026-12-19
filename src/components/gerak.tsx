@@ -20,6 +20,7 @@ const muatFitur = () => import('./fitur-motion').then((m) => m.default);
 
 export function Gerak({ children }: { children: ReactNode }) {
   const jalur = usePathname();
+  const inggris = /^\/en(\/|$)/.test(jalur);
   const [siap, setSiap] = useState(false);
   const [henti, setHenti] = useState(false);
   const [kurangi, setKurangi] = useState(false);
@@ -61,6 +62,8 @@ export function Gerak({ children }: { children: ReactNode }) {
     return () => pantau.disconnect();
   }, [jalur]);
 
+  const nama = inggris ? (henti ? 'Play animations' : 'Pause animations') : henti ? 'Jalankan animasi' : 'Hentikan animasi';
+
   const ganti = () => {
     const baru = !henti;
     setHenti(baru);
@@ -81,8 +84,8 @@ export function Gerak({ children }: { children: ReactNode }) {
         <button
           type="button"
           onClick={ganti}
-          aria-label={henti ? 'Jalankan animasi' : 'Hentikan animasi'}
-          title={henti ? 'Jalankan animasi' : 'Hentikan animasi'}
+          aria-label={nama}
+          title={nama}
           className="fixed right-4 bottom-4 z-20 grid size-11 cursor-pointer place-items-center rounded-full border border-garis bg-white text-black hover:text-biru"
         >
           <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">

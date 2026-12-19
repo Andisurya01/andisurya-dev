@@ -5,10 +5,8 @@ import { useScroll, useTransform } from 'motion/react';
 import * as m from 'motion/react-m';
 import { useGerak } from './gerak';
 
-const ALT = 'Halaman detail booking dengan catatan persetujuan dan kalender ketersediaan, data contoh';
-
 /** Layar ponsel. Dengan `gulir`, isinya ikut bergulir saat halaman di-scroll. */
-export function Ponsel({ gulir = false, className = '' }: { gulir?: boolean; className?: string }) {
+export function Ponsel({ alt, gulir = false, className = '' }: { alt: string; gulir?: boolean; className?: string }) {
   const kotak = useRef<HTMLDivElement>(null);
   const { aktif } = useGerak();
   const { scrollYProgress } = useScroll({ target: kotak, offset: ['start end', 'end start'] });
@@ -18,7 +16,7 @@ export function Ponsel({ gulir = false, className = '' }: { gulir?: boolean; cla
       <div className={`overflow-hidden rounded-[24px] bg-white ${gulir ? 'aspect-[838/1170]' : 'aspect-[838/1420]'}`}>
         <m.img
           src="/img/detail-booking.webp"
-          alt={ALT}
+          alt={alt}
           width={838}
           height={1420}
           loading="lazy"

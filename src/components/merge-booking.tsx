@@ -3,18 +3,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { LayoutGroup, useInView } from 'motion/react';
 import * as m from 'motion/react-m';
+import type { Isi } from '@/content';
 import { useGerak } from './gerak';
 import { Judul, Teks } from './ui';
 
-const PERJALANAN = [
-  { nama: 'Perjalanan A', isi: '08.00, 2 orang' },
-  { nama: 'Perjalanan B', isi: '08.15, 1 orang' },
-  { nama: 'Perjalanan C', isi: '08.30, 3 orang' },
-];
 const gerak = { type: 'spring', stiffness: 170, damping: 24 } as const;
 
 /** Simulasi merge booking. Berputar sendiri sampai pengunjung menekan tombolnya. */
-export function MergeBooking() {
+export function MergeBooking({ teks: t }: { teks: Isi['merge'] }) {
   const [gabung, setGabung] = useState(false);
   const [disentuh, setDisentuh] = useState(false);
   const kotak = useRef<HTMLDivElement>(null);
@@ -27,17 +23,17 @@ export function MergeBooking() {
     return () => clearInterval(id);
   }, [aktif, terlihat, disentuh]);
 
-  const mobil = PERJALANAN.map((p, n) => ({
-    nama: `Mobil ${n + 1}`,
-    isi: gabung ? (n === 0 ? PERJALANAN : []) : [p],
-    status: gabung ? (n === 0 ? '6 dari 7 kursi terisi' : 'Tersedia') : 'Dipakai',
+  const mobil = t.perjalanan.map((p, n) => ({
+    nama: `${t.mobil} ${n + 1}`,
+    isi: gabung ? (n === 0 ? t.perjalanan : []) : [p],
+    status: gabung ? (n === 0 ? t.terisi : t.tersedia) : t.dipakai,
   }));
 
   return (
     <div ref={kotak} className="flex flex-wrap items-center gap-x-[clamp(32px,5vw,72px)] gap-y-8 rounded bg-kabut p-[clamp(22px,3.6vw,48px)]">
       <div className="flex min-w-0 flex-[1_1_300px] flex-col gap-[18px]">
-        <Judul tingkat={3} teks="Coba *merge booking*" />
-        <Teks>Tiga perjalanan ke tujuan yang sama. Gabungkan, lalu lihat berapa kendaraan yang bisa dipakai tim lain.</Teks>
+        <Judul tingkat={3} teks={t.judul} />
+        <Teks>{t.isi}</Teks>
         <div className="flex flex-wrap items-center gap-x-[18px] gap-y-3">
           <button
             type="button"
@@ -47,13 +43,13 @@ export function MergeBooking() {
             }}
             className="min-h-11 min-w-[196px] cursor-pointer rounded-[10px] bg-biru px-5 text-base font-medium text-white transition-colors hover:bg-tua"
           >
-            {gabung ? 'Pisahkan lagi' : 'Gabungkan perjalanan'}
+            {gabung ? t.pisah : t.gabung}
           </button>
           <span aria-live={disentuh ? 'polite' : 'off'} className="font-semibold">
-            {gabung ? 1 : 3} kendaraan dipakai
+            {gabung ? t.satu : t.tiga}
           </span>
         </div>
-        <p className="text-[15px] text-abu">Simulasi dengan data contoh</p>
+        <p className="text-[15px] text-abu">{t.catatan}</p>
       </div>
       {/* tinggi tetap di layar sempit supaya isi di bawahnya tidak naik turun */}
       <div className="@container min-w-0 flex-[1.6_1_420px] max-sm:basis-full">
