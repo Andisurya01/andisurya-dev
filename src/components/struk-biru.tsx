@@ -12,8 +12,9 @@ import { useGerak } from './gerak';
 const TW = 112;
 const TH = 88;
 const A = 1.27; // lebar lembar dibanding tingginya
-const NX = 230;
-const NY = 180;
+const SK = 12; // piksel tekstur per satuan cetakan, supaya huruf dan garisnya halus di lipatan
+const NX = 420;
+const NY = 300;
 // kanvas sedikit lebih besar dari gambar supaya gelombang tidak terpotong
 const LUAS = 1.12;
 
@@ -28,11 +29,23 @@ const kabut = (x: number, y: number) => {
 };
 const kusut = (u: number, v: number) => kabut(u * 4 + 3, v * 4 + 7) * 0.03 + kabut(u * 9 + 1, v * 8 + 9) * 0.006;
 
+/**
+ * Posisi kolom kisi: sejajar dengan dua lipatan utama dan lebih rapat di sana,
+ * supaya tepi lipatannya halus tanpa menambah jumlah titik di bagian yang rata.
+ */
+const kolom = (s: number, v: number) => {
+  const kiri = 0.47 + 0.287 * (v - 0.5), kanan = Math.min(1.2, 1.06 - 0.445 * (v - 0.5)), r = 0.065;
+  const titik = [[0, 0], [0.12, kiri - r], [0.46, kiri + r], [0.58, kanan - r], [0.92, kanan + r], [1, A]];
+  const n = titik.findIndex(([a]) => s <= a) || 1, [a0, x0] = titik[n - 1], [a1, x1] = titik[n];
+  return x0 + ((s - a0) / (a1 - a0)) * (x1 - x0);
+};
+
 function cetakan(font: string) {
   const t = document.createElement('canvas');
-  t.width = TW;
-  t.height = TH;
+  t.width = TW * SK;
+  t.height = TH * SK;
   const c = t.getContext('2d')!;
+  c.scale(SK, SK);
   c.fillStyle = '#000';
   c.fillRect(0, 0, TW, TH);
   c.fillStyle = c.strokeStyle = '#fff';
@@ -102,8 +115,8 @@ void main(){
   vec3 n=normalize(vN); bool balik=n.z<0.; if(balik)n=-n;
   vec3 L=vec3(-.52,-.50,.69);
   float df=max(0.,dot(n,L)), s=.10+1.22*pow(df,1.12), sp=pow(max(0.,2.*df*n.z-L.z),14.)*.10, s1=min(1.12,s);
-  bool putih=!balik&&texture(cetak,vUv).r>.43;
-  vec3 w=putih?vec3(250.,250.,252.)*(.60+.42*min(1.,s1)):vec3(6.+46.*s1,24.+66.*s1,112.+100.*s1);
+  float putih=balik?0.:smoothstep(.25,.75,texture(cetak,vUv).r);
+  vec3 w=mix(vec3(6.+46.*s1,24.+66.*s1,112.+100.*s1),vec3(250.,250.,252.)*(.60+.42*min(1.,s1)),putih);
   w+=sp*vec3(200.,210.,200.);
   warna=vec4(clamp(w/255.,0.,1.),1.);
   float z=clamp((vZ+.4)/1.2,0.,1.)*255.;
@@ -159,7 +172,7 @@ function siapkan(kanvas: HTMLCanvasElement, font: string) {
   let k = 0;
   for (let j = 0; j <= NY; j++)
     for (let i = 0; i <= NX; i++) {
-      const u = i / NX, v = j / NY, x = u * A;
+      const v = j / NY, x = kolom(i / NX, v), u = x / A;
       titik.set([u, v, kusut(x, v), kusut(x + 0.002, v), kusut(x, v + 0.002)], k);
       k += 5;
     }
@@ -193,8 +206,12 @@ function siapkan(kanvas: HTMLCanvasElement, font: string) {
     g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE);
     return t;
   };
-  const cetak = tekstur(g.NEAREST);
+  const cetak = tekstur(g.LINEAR);
   g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, cetakan(font));
+  g.generateMipmap(g.TEXTURE_2D);
+  g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR_MIPMAP_LINEAR);
+  const aniso = g.getExtension('EXT_texture_filter_anisotropic');
+  if (aniso) g.texParameterf(g.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, g.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
   const gambar = tekstur(g.LINEAR);
   const dalam = tekstur(g.NEAREST);
   const kedalaman = g.createRenderbuffer();

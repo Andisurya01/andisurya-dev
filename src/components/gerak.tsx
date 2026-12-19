@@ -38,7 +38,7 @@ export function Gerak({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!aktif) return;
-    const lenis = new Lenis({ autoRaf: true, lerp: 0.1, anchors: true });
+    const lenis = new Lenis({ autoRaf: true, lerp: 0.22, wheelMultiplier: 1.15, anchors: { lerp: 0.14 } });
     return () => lenis.destroy();
   }, [aktif]);
 
@@ -86,7 +86,7 @@ export function Gerak({ children }: { children: ReactNode }) {
           onClick={ganti}
           aria-label={nama}
           title={nama}
-          className="fixed right-4 bottom-4 z-20 grid size-11 cursor-pointer place-items-center rounded-full border border-garis bg-white text-black hover:text-biru"
+          className="fixed right-4 bottom-4 z-20 grid size-11 cursor-pointer place-items-center rounded-full border border-garis bg-kartu text-tinta hover:text-nada"
         >
           <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
             {henti ? <path d="M4 2l10 6-10 6z" /> : <path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z" />}
