@@ -1,0 +1,132 @@
+@import 'tailwindcss';
+@import 'lenis/dist/lenis.css';
+
+@theme {
+  --color-biru: #2f55cc;
+  --color-tua: #1c3a9e;
+  --color-abu: #4d515b;
+  --color-garis: #dadde5;
+  --color-kabut: #f3f5fd;
+  --color-muda: #e9eefc;
+  --color-terang: #bccaf6;
+  --color-tepi: #c8d3f5;
+  --color-tali: #a9bbf0;
+  --font-sans: var(--font-utama), system-ui, sans-serif;
+}
+
+@layer base {
+  html { background: #fff; color: #000; scroll-padding-top: 40px; }
+  body { font-size: 17px; line-height: 1.55; overflow-x: clip; }
+  h1, h2, h3 { font-weight: 400; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  a { transition: color 0.2s; }
+  a:hover { color: var(--color-biru); }
+  :focus-visible { outline: 3px solid var(--color-biru); outline-offset: 3px; }
+}
+
+@utility wadah {
+  max-width: 1560px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 2.9vw, 44px);
+}
+@utility jarak { padding-top: clamp(104px, 13vw, 208px); }
+@utility judul-1 { font-size: clamp(46px, 5.2vw, 80px); line-height: 0.98; letter-spacing: -0.06em; }
+@utility judul-2 { font-size: clamp(42px, 6.2vw, 94px); line-height: 0.98; letter-spacing: -0.055em; }
+@utility judul-3 { font-size: clamp(30px, 3.5vw, 52px); line-height: 1.03; letter-spacing: -0.045em; }
+@utility judul-4 { font-size: clamp(21px, 2vw, 27px); line-height: 1.2; letter-spacing: -0.02em; font-weight: 600; }
+@utility tebal { font-size: 18px; line-height: 1.4; letter-spacing: -0.015em; font-weight: 600; }
+@utility tulisan { font-family: var(--font-tulis), 'Times New Roman', serif; font-style: italic; font-weight: 400; letter-spacing: -0.03em; }
+
+/* ---------- animasi sekali jalan ---------- */
+
+/* kata aksen muncul seperti sedang ditulis */
+.tulis { display: inline-block; }
+.js [data-muncul] .tulis { clip-path: inset(-25% 102% -35% -6%); }
+.js [data-muncul][data-tampil] .tulis { clip-path: inset(-25% -8% -35% -6%); transition: clip-path 1.3s cubic-bezier(0.45, 0.05, 0.3, 1) 0.15s; }
+
+/* kondisi lama dicoret, lalu solusinya muncul */
+.coret { background: linear-gradient(currentColor, currentColor) 0 56% / 100% 1.5px no-repeat; transition: background-size 0.7s ease 0.2s, color 0.7s ease 0.2s; color: var(--color-abu); }
+.solusi { transition: opacity 0.6s ease 0.75s, translate 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.75s; }
+.js [data-muncul]:not([data-tampil]) .coret { background-size: 0 1.5px; color: #000; }
+.js [data-muncul]:not([data-tampil]) .solusi { opacity: 0; translate: 24px 0; }
+
+.ikon-plus { transition: rotate 0.45s cubic-bezier(0.3, 0.7, 0.2, 1); }
+a:hover > .ikon-plus { rotate: 90deg; }
+
+/* ---------- struk hero ---------- */
+.struk img { transition: opacity 0.6s; }
+.struk canvas { opacity: 0; transition: opacity 0.4s; }
+.struk[data-siap] canvas { opacity: 1; }
+.struk[data-siap] img { opacity: 0; transition-delay: 0.35s; }
+
+/* ---------- animasi infinite: berjalan hanya saat terlihat ---------- */
+[data-lihat]:not([data-aktif]) *, [data-lihat]:not([data-aktif]) { animation-play-state: paused !important; }
+
+/* daftar keahlian berjalan */
+.baris { display: flex; width: max-content; animation: jalan 60s linear infinite; }
+.baris.balik { animation-direction: reverse; animation-duration: 75s; }
+.berjalan:hover .baris { animation-play-state: paused; }
+@keyframes jalan { to { transform: translateX(-50%); } }
+
+main { overflow-x: clip; }
+
+/* struk kasir tercetak */
+.struk-font { font-family: 'Courier New', monospace; }
+.cetak { animation: cetak 10s linear infinite; }
+@keyframes cetak {
+  0% { clip-path: inset(-5% -30% 100% -30%); animation-timing-function: steps(14); }
+  45% { clip-path: inset(-5% -30% -20% -30%); opacity: 1; translate: 0 0; }
+  92% { clip-path: inset(-5% -30% -20% -30%); opacity: 1; translate: 0 0; animation-timing-function: ease-in; }
+  98%, 100% { clip-path: inset(-5% -30% -20% -30%); opacity: 0; translate: 0 8%; }
+}
+
+/* diagram pencetakan */
+.titik { position: absolute; width: 10px; height: 10px; margin: -5px; border-radius: 5px; background: var(--color-biru); }
+.tali-1 .titik { left: 50%; top: 50%; animation: turun 5s ease-in-out infinite; }
+@keyframes turun { 0%, 4% { top: 0; opacity: 0; } 6% { opacity: 1; } 20% { top: 100%; opacity: 1; } 22%, 100% { top: 100%; opacity: 0; } }
+.menyala { animation: menyala 5s linear infinite; }
+@keyframes menyala { 0%, 20%, 46%, 100% { box-shadow: 0 0 0 0 rgb(47 85 204 / 0); } 25%, 38% { box-shadow: 0 0 0 5px rgb(47 85 204 / 0.18); } }
+.cabang .titik { left: var(--x); top: 100%; opacity: 0; animation: cabang 5s ease-in-out infinite; }
+@keyframes cabang {
+  0%, 38% { left: 50%; top: 0; opacity: 0; }
+  40% { left: 50%; top: 0; opacity: 1; }
+  47% { left: 50%; top: 50%; opacity: 1; }
+  56% { left: var(--x); top: 50%; opacity: 1; }
+  63% { left: var(--x); top: 100%; opacity: 1; }
+  65%, 100% { left: var(--x); top: 100%; opacity: 0; }
+}
+.tujuan { animation: tujuan 5s linear infinite; }
+@keyframes tujuan { 0%, 62%, 90%, 100% { border-color: var(--color-tepi); background: #fff; } 67%, 82% { border-color: var(--color-biru); background: var(--color-muda); } }
+
+/* alur kerja sama */
+.alur { container-type: inline-size; }
+.alur ol { display: flex; flex-direction: column; padding: 20px; }
+.alur li { display: flex; flex-direction: column; }
+.langkah { padding: 22px 20px; animation: langkah 8s linear infinite; animation-delay: var(--tunda); }
+.sambung { position: relative; width: 2px; height: 44px; align-self: center; background: var(--color-tali); }
+.sambung .titik { left: 50%; top: 50%; animation: pindah-y 8s ease-in-out infinite; animation-delay: var(--tunda); }
+@container (min-width: 961px) {
+  .alur ol { flex-direction: row; padding: 48px; }
+  .alur li { flex: 1 1 0; min-width: 0; flex-direction: row; }
+  .alur li:last-child { flex: 0 0 calc(25% - 33px); }
+  .langkah { flex: 1 1 0; min-width: 0; }
+  .sambung { width: 44px; height: 2px; flex: none; }
+  .sambung .titik { animation-name: pindah-x; }
+}
+@keyframes langkah { 0%, 22%, 100% { box-shadow: 0 0 0 0 rgb(47 85 204 / 0); } 3%, 16% { box-shadow: 0 0 0 2px var(--color-biru); } }
+@keyframes pindah-x { 0%, 14% { left: 0; opacity: 0; } 15% { opacity: 1; } 24% { left: 100%; opacity: 1; } 25%, 100% { left: 100%; opacity: 0; } }
+@keyframes pindah-y { 0%, 14% { top: 0; opacity: 0; } 15% { opacity: 1; } 24% { top: 100%; opacity: 1; } 25%, 100% { top: 100%; opacity: 0; } }
+
+/* ---------- gerak dimatikan: semua tampil dalam keadaan jadi ---------- */
+[data-gerak='henti'] *, [data-gerak='henti'] { animation: none !important; transition: none !important; }
+[data-gerak='henti'] .tulis { clip-path: none !important; }
+[data-gerak='henti'] .solusi { opacity: 1 !important; translate: none !important; }
+[data-gerak='henti'] .struk canvas { opacity: 0 !important; }
+[data-gerak='henti'] .struk img { opacity: 1 !important; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .tulis { clip-path: none !important; }
+  .solusi { opacity: 1 !important; translate: none !important; }
+  .struk canvas { opacity: 0 !important; }
+  .struk img { opacity: 1 !important; }
+}
