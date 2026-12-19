@@ -14,12 +14,22 @@ Website portofolio. Next.js static export, TypeScript, Tailwind CSS, Motion, Len
 
 - Teks dan harga Indonesia: `src/content/id.ts`. Versi Inggris: `src/content/en.ts`. Kata di antara `*bintang*` tampil dengan huruf miring.
 - Kalau satu bahasa diubah, ubah juga pasangannya. Teks yang belum ada di versi Inggris ketahuan saat `npm run cek`.
-- Gambar: simpan di `public/img`, lalu isi alamatnya di `gambar` pada `src/content/index.ts`. Selama kosong, tampil kotak berlabel.
+- Halaman produk (POS Retail, content planner): bagian `produk` di kedua berkas teks itu.
+- Gambar: simpan di `public/img`, lalu isi alamatnya di `gambar` pada `src/content/index.ts`. Selama kosong, tempatnya tidak ditampilkan.
 
-## Tayang
+## Tayang di Vercel
 
-Isi `NEXT_PUBLIC_ALAMAT` (contoh `https://domain.id`, tanpa garis miring di akhir) sebelum `npm run build`.
-Tanpa alamat itu, situs meminta mesin pencari tidak mengindeksnya.
+1. Unggah repo ini ke GitHub.
+2. Di vercel.com pilih **Add New > Project**, lalu impor reponya. Next.js terdeteksi sendiri, tidak ada pengaturan yang perlu diubah.
+3. Klik **Deploy**. Setelah itu, setiap push ke `main` tayang otomatis.
+
+Domain sendiri ditambahkan di **Settings > Domains**, lalu jalankan **Redeploy** supaya alamat di situs ikut berubah.
+Alamat situs terbaca dari Vercel (`VERCEL_PROJECT_PRODUCTION_URL`). Isi `NEXT_PUBLIC_ALAMAT` hanya kalau ingin alamat lain.
+Build lokal dan pratinjau Vercel meminta mesin pencari tidak mengindeksnya.
+
+## Tema
+
+Awalnya terang. Pengunjung mengganti tema lewat tombol di kanan atas, dan pilihannya tersimpan di perangkatnya. Warna kedua tema ada di awal `src/app/globals.css`.
 
 ## Animasi
 
