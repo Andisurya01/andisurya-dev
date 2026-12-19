@@ -7,7 +7,7 @@ export type Isi = Longgar<Omit<typeof id, 'kode'>> & { kode: 'id' | 'en' };
 
 export const isi: Record<'id' | 'en', Isi> = { id, en };
 
-// Isi dengan alamat gambar di folder public. Selama null, tempatnya tampil kosong berlabel.
+// Isi dengan alamat gambar di folder public. Selama null, tempatnya tidak ditampilkan.
 export const gambar: Record<'foto' | 'teknikSipil' | 'webKce', string | null> = {
   foto: null,
   teknikSipil: null,

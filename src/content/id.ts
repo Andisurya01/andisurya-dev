@@ -12,17 +12,34 @@ export const situs = {
 
 export const kode: 'id' | 'en' = 'id';
 
-export const alamat = { beranda: '/', studi: '/proyek/reservasi-kce/' };
+export const alamat = { beranda: '/', studi: '/proyek/reservasi-kce/', pos: '/proyek/pos-retail/', planner: '/proyek/content-planner/' };
 
 export const label = {
   langsung: 'Langsung ke isi',
   menu: 'Utama',
   terbuka: 'Terbuka untuk proyek baru',
-  gantiBahasa: 'English',
+  namaBahasa: 'Bahasa Indonesia',
+  tema: { gelap: 'Pakai tema gelap', terang: 'Pakai tema terang' },
+  penanda: {
+    judul: 'Posisi di halaman',
+    awal: 'Awal',
+    proyek: 'Proyek',
+    masalah: 'Masalah',
+    layanan: 'Layanan',
+    alur: 'Cara kerja',
+    harga: 'Harga',
+    pengalaman: 'Pengalaman',
+    tentang: 'Tentang saya',
+    kontak: 'Kontak',
+    tampilan: 'Tampilan',
+    fitur: 'Fitur',
+  },
   lihatProyek: 'Lihat proyek pilihan',
   chat: 'Chat WhatsApp',
   kirimEmail: 'Kirim email',
   bacaStudi: 'Baca studi kasus',
+  lihatProduk: 'Lihat produk',
+  tanyaProduk: 'Tanya produk ini',
   mulaiDari: 'Mulai dari',
   sesuai: 'Sesuai kebutuhan',
   termasuk: 'Sudah termasuk',
@@ -34,8 +51,6 @@ export const label = {
   solusi: 'Solusi',
   tantangan: 'Tantangan *teknis*',
   status: 'Status',
-  kosongWeb: 'Tangkapan layar website',
-  kosongKce: 'Layar web dengan data contoh',
   foto: 'Foto Andi',
   bagian: {
     pembuka: 'Pembuka',
@@ -54,7 +69,6 @@ export const label = {
     struk: 'Lembar struk biru terlipat dengan cetakan nama Andi dan barcode',
     ponsel: 'Halaman detail booking dengan catatan persetujuan dan kalender ketersediaan, data contoh',
     pos: 'Layar kasir POS Retail dan struk hasil cetak, dengan data contoh',
-    galeri: 'Kalender konten di Galeri dan Studio, data contoh',
     sipil: 'Halaman depan website Teknik Sipil Untirta',
     kce: 'Dashboard web platform reservasi, data contoh',
   },
@@ -104,8 +118,9 @@ export const proyek = {
     daftar: ['Mencetak ke printer di komputer lain', 'Pembaruan aplikasi otomatis', 'Pemulihan printer dari jarak jauh'],
     alat: ['Electron', 'TypeScript', 'Socket.IO'],
   },
-  galeri: { judul: 'Galeri & Studio', isi: 'Galeri karya dan perencana konten dengan asisten AI. Produk sendiri, dalam pengembangan.' },
-  sipil: { judul: 'Website Teknik Sipil Untirta', isi: 'Website resmi program studi dengan WordPress, selesai dalam dua bulan beserta optimasi SEO.' },
+  galeri: { judul: 'Content planner', isi: 'Merencanakan, menjadwalkan, dan mengevaluasi konten TikTok dan Instagram dengan bantuan AI, lengkap dengan galeri karya. Produk sendiri.' },
+  sipil: { judul: 'Website Teknik Sipil Untirta',
+    sampul: 'Teknik Sipil Untirta', isi: 'Website resmi program studi dengan WordPress, selesai dalam dua bulan beserta optimasi SEO.' },
 };
 
 export const merge = {
@@ -268,4 +283,127 @@ export const studiKce = {
   tantangan:
     'Perubahan di web harus langsung terlihat di aplikasi Android, dan sebaliknya. Server mengirim pemberitahuan setiap kali data berubah, lalu tiap layar memperbarui hanya bagian yang terdampak.',
   status: 'Versi web digunakan di lingkungan perusahaan. Aplikasi Android sedang dalam tahap pengujian di Google Play.',
+} as const;
+
+export const produk = {
+  pos: {
+    judulHalaman: 'POS Retail: kasir dan akuntansi dalam satu sistem',
+    deskripsi: 'Aplikasi kasir untuk minimarket dan toko sembako dengan stok, pembelian, dan pembukuan yang tercatat otomatis.',
+    judul: 'Kasir, stok, dan *pembukuan* dalam satu sistem',
+    isi: 'POS Retail untuk minimarket dan toko sembako. Kasir cukup melayani pembeli, stok dan pembukuannya tercatat sendiri.',
+    altSampul: 'Layar kasir POS Retail dan struk hasil cetak, dengan data contoh',
+    altHp: '',
+    pesan: 'Halo Andi, saya ingin tanya tentang POS Retail.',
+    tampilan: {
+      judul: 'Lihat *tampilannya*',
+      isi: 'Tangkapan layar dari aplikasinya, dengan data toko contoh.',
+      daftar: [
+        {
+          gambar: '/img/pos-stok.webp',
+          alt: 'Kartu stok minyak goreng berisi saldo awal, penerimaan, dan pemindahan barang',
+          judul: 'Setiap barang *terlacak*',
+          isi: 'Kartu stok menunjukkan kapan barang masuk, keluar, atau dipindah, beserta dokumennya. Jumlah stok tidak bisa diubah tanpa catatan.',
+        },
+        {
+          gambar: '/img/pos-rekonsiliasi.webp',
+          alt: 'Halaman rekonsiliasi bank yang mencocokkan rekening koran dengan catatan sistem',
+          judul: 'Cocokkan dengan *rekening bank*',
+          isi: 'Impor rekening koran, lalu sistem mencocokkannya dengan catatan toko. Selisihnya langsung terlihat.',
+        },
+        {
+          gambar: '/img/pos-akses.webp',
+          alt: 'Pengaturan hak akses tiap peran, dari admin sampai kasir',
+          judul: 'Atur siapa boleh *apa*',
+          isi: 'Owner, admin, gudang, keuangan, dan kasir punya hak akses sendiri. Pembatalan dan diskon manual perlu PIN supervisor.',
+        },
+      ],
+    },
+    alur: {
+      judul: 'Satu penjualan, *semua* tercatat',
+      isi: 'Kasir hanya menekan tombol bayar. Struk tercetak, stok berkurang, dan pembukuan terisi pada saat yang sama, jadi tidak ada yang dicatat dua kali.',
+      diagram: {
+        sistem: ['Kasir', 'Menerima pembayaran'],
+        aplikasi: ['POS Retail', 'Mencatat penjualan satu kali'],
+        tujuan: [
+          ['Struk', 'Untuk pembeli'],
+          ['Stok', 'Berkurang otomatis'],
+          ['Jurnal', 'Masuk pembukuan'],
+        ],
+      },
+    },
+    fitur: {
+      judul: 'Yang *didapat*',
+      isi: 'Dari meja kasir sampai laporan keuangan.',
+      daftar: [
+        ['Kasir cepat', 'Pindai barcode, tahan transaksi, bayar campuran, dan tombol pintas di keyboard.'],
+        ['Promo dan member', 'Harga member, diskon, dan paket bundel berlaku otomatis sesuai periodenya.'],
+        ['Buka dan tutup shift', 'Uang di laci dicocokkan dengan catatan sistem setiap ganti shift.'],
+        ['Pembelian', 'Saran belanja, purchase order, penerimaan barang, sampai pembayaran ke supplier.'],
+        ['Gudang', 'Stock opname, pemindahan antar lokasi, dan tanggal kedaluwarsa.'],
+        ['Laporan keuangan', 'Laba rugi, neraca, arus kas, dan rekap PPN. Bisa diekspor ke Excel.'],
+      ],
+    },
+    status: 'Kasir, pembelian, gudang, dan akuntansi untuk satu toko sudah selesai dan bisa saya demokan dengan data contoh. Aplikasi dipasang di server toko Anda sendiri.',
+    alat: ['NestJS', 'Next.js', 'TypeScript', 'PostgreSQL'],
+  },
+  planner: {
+    judulHalaman: 'Content planner untuk TikTok dan Instagram',
+    deskripsi: 'Aplikasi untuk mencatat ide, menjadwalkan, dan mengevaluasi konten TikTok dan Instagram dengan bantuan AI.',
+    judul: 'Rencanakan *konten* tanpa kehilangan ide',
+    isi: 'Content planner untuk kreator. Ide, produksi, jadwal, dan hasil tiap konten TikTok dan Instagram ada di satu tempat.',
+    altSampul: 'Kalender konten bulan Desember dengan slot posting, data contoh',
+    altHp: 'Beranda content planner di HP, data contoh',
+    pesan: 'Halo Andi, saya ingin tanya tentang content planner.',
+    tampilan: {
+      judul: 'Lihat *tampilannya*',
+      isi: 'Tangkapan layar dari aplikasinya, dengan data contoh.',
+      daftar: [
+        {
+          gambar: '/img/planner-pipeline.webp',
+          alt: 'Papan pipeline konten dari perencanaan sampai siap posting',
+          judul: 'Tahu apa yang *dikerjakan* hari ini',
+          isi: 'Konten bergerak dari perencanaan, produksi, editing, sampai siap posting. Yang macet terlalu lama diberi tanda.',
+        },
+        {
+          gambar: '/img/planner-analitik.webp',
+          alt: 'Halaman analitik dengan grafik followers dan rata-rata engagement',
+          judul: 'Lihat konten yang *berhasil*',
+          isi: 'Hasil dibandingkan per tema, format, dan jam posting. TikTok dan Instagram dihitung terpisah.',
+        },
+        {
+          gambar: '/img/planner-galeri.webp',
+          alt: 'Halaman depan galeri karya dengan patung clay merah',
+          judul: 'Pajang karya di *galeri*',
+          isi: 'Karya yang sudah jadi bisa tampil di galeri publik, lengkap dengan foto, ukuran, dan ceritanya.',
+        },
+      ],
+    },
+    alur: {
+      judul: 'Satu ide, *dua* platform',
+      isi: 'Satu konten cukup direncanakan sekali. Setiap platform punya jadwal dan caption sendiri, lalu hasilnya dicatat untuk bahan evaluasi.',
+      diagram: {
+        sistem: ['Ide', 'Dicatat dari HP'],
+        aplikasi: ['Content planner', 'Dari produksi sampai siap posting'],
+        tujuan: [
+          ['TikTok', 'Jadwal dan caption'],
+          ['Instagram', 'Jadwal dan caption'],
+          ['Analitik', 'Catat hasilnya'],
+        ],
+      },
+    },
+    fitur: {
+      judul: 'Yang *didapat*',
+      isi: 'Dari ide pertama sampai evaluasi mingguan.',
+      daftar: [
+        ['Bank ide', 'Catat ide kapan saja dari HP, juga saat tidak ada internet.'],
+        ['Kalender konten', 'Slot posting mingguan terlihat jelas, tinggal geser kontennya.'],
+        ['Asisten AI', 'Menyusun draf hook, script, dan caption. Anda yang memilih dan menyunting.'],
+        ['Saran otomatis', 'Mengingatkan jadwal yang kosong, seri yang perlu dilanjutkan, dan jam terbaik.'],
+        ['Uji A/B', 'Bandingkan dua versi konten, lalu lihat mana yang lebih baik.'],
+        ['Review mingguan', 'Ringkasan hasil minggu ini dan rencana minggu depan.'],
+      ],
+    },
+    status: 'Aplikasinya sudah berjalan untuk satu kreator dan bisa saya demokan dengan data contoh. Versi untuk mengelola banyak merek sedang saya kerjakan.',
+    alat: ['Next.js', 'TypeScript', 'PostgreSQL', 'Prisma', 'Claude API'],
+  },
 } as const;
