@@ -12,8 +12,9 @@ Website portofolio. Next.js static export, TypeScript, Tailwind CSS, Motion, Len
 
 ## Mengubah isi
 
-- Semua teks dan harga: `src/content/id.ts`. Kata di antara `*bintang*` tampil dengan huruf miring.
-- Gambar: simpan di `public/img`, lalu isi alamatnya di `gambar` pada berkas yang sama. Selama kosong, tampil kotak berlabel.
+- Teks dan harga Indonesia: `src/content/id.ts`. Versi Inggris: `src/content/en.ts`. Kata di antara `*bintang*` tampil dengan huruf miring.
+- Kalau satu bahasa diubah, ubah juga pasangannya. Teks yang belum ada di versi Inggris ketahuan saat `npm run cek`.
+- Gambar: simpan di `public/img`, lalu isi alamatnya di `gambar` pada `src/content/index.ts`. Selama kosong, tampil kotak berlabel.
 
 ## Tayang
 

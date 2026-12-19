@@ -10,11 +10,54 @@ export const situs = {
   lokasi: 'Pandeglang, Banten',
 };
 
-// Isi dengan alamat gambar di folder public. Selama null, tempatnya tampil kosong berlabel.
-export const gambar: Record<'foto' | 'teknikSipil' | 'webKce', string | null> = {
-  foto: null,
-  teknikSipil: null,
-  webKce: null,
+export const kode: 'id' | 'en' = 'id';
+
+export const alamat = { beranda: '/', studi: '/proyek/reservasi-kce/' };
+
+export const label = {
+  langsung: 'Langsung ke isi',
+  menu: 'Utama',
+  terbuka: 'Terbuka untuk proyek baru',
+  gantiBahasa: 'English',
+  lihatProyek: 'Lihat proyek pilihan',
+  chat: 'Chat WhatsApp',
+  kirimEmail: 'Kirim email',
+  bacaStudi: 'Baca studi kasus',
+  mulaiDari: 'Mulai dari',
+  sesuai: 'Sesuai kebutuhan',
+  termasuk: 'Sudah termasuk',
+  terpisah: 'Dihitung terpisah',
+  penawaran: 'Minta penawaran',
+  terima: 'Anda terima:',
+  semuaProyek: 'Semua proyek',
+  masalah: 'Masalah',
+  solusi: 'Solusi',
+  tantangan: 'Tantangan *teknis*',
+  status: 'Status',
+  kosongWeb: 'Tangkapan layar website',
+  kosongKce: 'Layar web dengan data contoh',
+  foto: 'Foto Andi',
+  bagian: {
+    pembuka: 'Pembuka',
+    ringkasan: 'Ringkasan',
+    proyek: 'Proyek',
+    masalah: 'Masalah yang diselesaikan',
+    layanan: 'Layanan',
+    alur: 'Alur kerja sama',
+    harga: 'Harga',
+    pengalaman: 'Pengalaman',
+    keahlian: 'Keahlian',
+    tentang: 'Tentang',
+    kontak: 'Kontak',
+  },
+  alt: {
+    struk: 'Lembar struk biru terlipat dengan cetakan nama Andi dan barcode',
+    ponsel: 'Halaman detail booking dengan catatan persetujuan dan kalender ketersediaan, data contoh',
+    pos: 'Layar kasir POS Retail dan struk hasil cetak, dengan data contoh',
+    galeri: 'Kalender konten di Galeri dan Studio, data contoh',
+    sipil: 'Halaman depan website Teknik Sipil Untirta',
+    kce: 'Dashboard web platform reservasi, data contoh',
+  },
 };
 
 export const menu = [
@@ -65,6 +108,35 @@ export const proyek = {
   sipil: { judul: 'Website Teknik Sipil Untirta', isi: 'Website resmi program studi dengan WordPress, selesai dalam dua bulan beserta optimasi SEO.' },
 };
 
+export const merge = {
+  judul: 'Coba *merge booking*',
+  isi: 'Tiga perjalanan ke tujuan yang sama. Gabungkan, lalu lihat berapa kendaraan yang bisa dipakai tim lain.',
+  gabung: 'Gabungkan perjalanan',
+  pisah: 'Pisahkan lagi',
+  satu: '1 kendaraan dipakai',
+  tiga: '3 kendaraan dipakai',
+  catatan: 'Simulasi dengan data contoh',
+  mobil: 'Mobil',
+  terisi: '6 dari 7 kursi terisi',
+  dipakai: 'Dipakai',
+  tersedia: 'Tersedia',
+  perjalanan: [
+    { nama: 'Perjalanan A', isi: '08.00, 2 orang' },
+    { nama: 'Perjalanan B', isi: '08.15, 1 orang' },
+    { nama: 'Perjalanan C', isi: '08.30, 3 orang' },
+  ],
+};
+
+export const diagram = {
+  sistem: ['Sistem rumah sakit', 'Petugas menekan tombol cetak'],
+  aplikasi: ['Aplikasi cetak di komputer', 'Memilih template dan printer yang tepat'],
+  tujuan: [
+    ['Struk', 'Kertas thermal'],
+    ['Label', 'Obat dan pasien'],
+    ['Invoice', 'Kertas A5'],
+  ],
+} as const;
+
 export const masalah = {
   judul: 'Dari kerja manual ke *sistem*',
   isi: 'Beberapa kondisi yang sudah saya bantu selesaikan.',
@@ -91,9 +163,24 @@ export const alur = {
   isi: 'Empat langkah, dari obrolan pertama sampai aplikasi dipakai.',
   daftar: [
     { ikon: 'obrolan', judul: 'Cerita kebutuhan', isi: 'Ceritakan masalahnya lewat WhatsApp. Gratis.', hasil: 'Saran solusi' },
-    { ikon: 'dokumen', judul: 'Sepakati harga', isi: 'Harga dan jadwal saya tulis jelas. Pengerjaan dimulai setelah Anda setuju.', hasil: 'Penawaran tertulis' },
-    { ikon: 'layar', judul: 'Saya kerjakan, Anda coba', isi: 'Anda melihat rancangannya dulu, lalu mencoba aplikasinya. Yang belum pas saya perbaiki.', hasil: 'Versi uji coba' },
-    { ikon: 'ponsel', judul: 'Aplikasi siap dipakai', isi: 'Saya pasang dan ajarkan ke tim Anda. Dukungan berlanjut sesuai kesepakatan.', hasil: 'Aplikasi dan panduan' },
+    {
+      ikon: 'dokumen',
+      judul: 'Sepakati harga',
+      isi: 'Harga dan jadwal saya tulis jelas. Pengerjaan dimulai setelah Anda setuju.',
+      hasil: 'Penawaran tertulis',
+    },
+    {
+      ikon: 'layar',
+      judul: 'Saya kerjakan, Anda coba',
+      isi: 'Anda melihat rancangannya dulu, lalu mencoba aplikasinya. Yang belum pas saya perbaiki.',
+      hasil: 'Versi uji coba',
+    },
+    {
+      ikon: 'ponsel',
+      judul: 'Aplikasi siap dipakai',
+      isi: 'Saya pasang dan ajarkan ke tim Anda. Dukungan berlanjut sesuai kesepakatan.',
+      hasil: 'Aplikasi dan panduan',
+    },
   ],
 } as const;
 
@@ -123,7 +210,12 @@ export const pengalaman = {
   isi: 'Proyek freelance dan pekerjaan tetap.',
   daftar: [
     ['Jun 2026 – sekarang', 'Technical Lead dan Full-Stack Developer', 'Krakatau Chandra Energi, freelance', 'Platform reservasi kendaraan dan ruang rapat.'],
-    ['Apr 2026 – sekarang', 'Frontend Developer (Forward Deployed Engineer)', 'PT Data Integrasi Inovasi', 'Sistem informasi rumah sakit: farmasi, penagihan, antrean, dan pencetakan.'],
+    [
+      'Apr 2026 – sekarang',
+      'Frontend Developer (Forward Deployed Engineer)',
+      'PT Data Integrasi Inovasi',
+      'Sistem informasi rumah sakit: farmasi, penagihan, antrean, dan pencetakan.',
+    ],
     ['Jun – Jul 2025', 'WordPress Developer', 'Program Studi Teknik Sipil Untirta, freelance', 'Website resmi program studi.'],
     ['Feb – Jul 2024', 'Full-Stack Developer Intern', 'PT Krakatau Tirta Industri', 'Aplikasi pemeliharaan perangkat dan pelaporan kerusakan.'],
   ],
@@ -150,6 +242,7 @@ export const kontak = {
 };
 
 export const studiKce = {
+  judulHalaman: 'Studi kasus: platform reservasi',
   judul: 'Platform *reservasi* untuk kendaraan dan ruang rapat',
   deskripsi: 'Studi kasus: platform web dan Android untuk memesan kendaraan dan ruang rapat di Krakatau Chandra Energi.',
   data: [
